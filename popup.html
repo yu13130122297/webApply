@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能填表助手 - 数据管理</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>智能填表助手</h1>
+      <button id="editToggleBtn" class="edit-toggle-btn" title="编辑模式">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+        </svg>
+        编辑
+      </button>
+    </header>
+
+    <!-- 编辑模式下的操作栏 -->
+    <div id="actionsBar" class="actions-bar hidden">
+      <button id="addCategoryBtn" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        新增分类
+      </button>
+      <button id="saveAllBtn" class="btn btn-success">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+          <polyline points="17 21 17 13 7 13 7 21"></polyline>
+          <polyline points="7 3 7 8 15 8"></polyline>
+        </svg>
+        保存配置
+      </button>
+    </div>
+
+    <main class="popup-main">
+      <div id="categoriesContainer" class="categories-container">
+        <!-- 分类卡片将通过JS动态生成 -->
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <line x1="9" y1="21" x2="9" y2="9"></line>
+        </svg>
+        <p>暂无数据，请进入编辑模式添加</p>
+      </div>
+    </main>
+
+    <footer class="popup-footer">
+      <span id="statusMessage" class="status-message"></span>
+    </footer>
+  </div>
+
+  <!-- 新增/编辑分类弹窗 -->
+  <div id="categoryModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="categoryModalTitle">新增分类</h2>
+        <button class="modal-close" data-modal="categoryModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="categoryName">分类名称</label>
+          <input type="text" id="categoryName" placeholder="例如：基本信息" autocomplete="off">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-cancel" data-modal="categoryModal">取消</button>
+        <button id="saveCategoryBtn" class="btn btn-primary">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增/编辑字段弹窗 -->
+  <div id="fieldModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="fieldModalTitle">新增字段</h2>
+        <button class="modal-close" data-modal="fieldModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="fieldLabel">字段标签</label>
+          <input type="text" id="fieldLabel" placeholder="例如：姓名" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="fieldValue">字段值</label>
+          <textarea id="fieldValue" rows="3" placeholder="例如：张三"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-cancel" data-modal="fieldModal">取消</button>
+        <button id="saveFieldBtn" class="btn btn-primary">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 确认弹窗 -->
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-content" style="max-width: 280px;">
+      <div class="modal-header">
+        <h2>确认操作</h2>
+        <button class="modal-close" data-modal="confirmModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage">确定要执行此操作吗？</p>
+      </div>
+      <div class="modal-footer">
+        <button id="confirmCancelBtn" class="btn btn-secondary">取消</button>
+        <button id="confirmOkBtn" class="btn btn-primary">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
